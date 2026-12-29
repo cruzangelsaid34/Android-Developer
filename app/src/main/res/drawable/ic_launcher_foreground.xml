@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+ android:width="108dp" android:height="108dp"
+ android:viewportWidth="108" android:viewportHeight="108">
+ <!-- antenas -->
+ <path android:fillColor="#3DDC84" android:pathData="M38,26 L30,14 L34,12 L42,23 Z"/>
+ <path android:fillColor="#3DDC84" android:pathData="M70,26 L78,14 L74,12 L66,23 Z"/>
+ <!-- cabeza -->
+ <path android:fillColor="#3DDC84" android:pathData="M28,44 a26,20 0 0,1 52,0 Z"/>
+ <!-- ojos -->
+ <path android:fillColor="#000000" android:pathData="M42,36 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0"/>
+ <path android:fillColor="#000000" android:pathData="M66,36 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0"/>
+ <!-- cuerpo -->
+ <path android:fillColor="#3DDC84" android:pathData="M28,48 h52 v30 a6,6 0 0,1 -6,6 h-40 a6,6 0 0,1 -6,-6 Z"/>
+ <!-- brazos -->
+ <path android:fillColor="#3DDC84" android:pathData="M16,50 a6,6 0 0,1 12,0 v22 a6,6 0 0,1 -12,0 Z"/>
+ <path android:fillColor="#3DDC84" android:pathData="M80,50 a6,6 0 0,1 12,0 v22 a6,6 0 0,1 -12,0 Z"/>
+ <!-- piernas -->
+ <path android:fillColor="#3DDC84" android:pathData="M38,86 h10 v10 a5,5 0 0,1 -10,0 Z"/>
+ <path android:fillColor="#3DDC84" android:pathData="M60,86 h10 v10 a5,5 0 0,1 -10,0 Z"/>
+</vector>
