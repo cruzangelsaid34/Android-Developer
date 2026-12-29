@@ -1,38 +1,45 @@
 # Android Developer
 
-App Android de código abierto creada para Angel: todo sobre Android en un solo lugar, con **Noticias**, **Trucos** y **Todo Android**, búsqueda y contenido guardado para usarla sin conexión.
+App Android de código abierto creada para Angel: todo sobre Android en un solo lugar, con **Noticias**, **Trucos**, **Modelos** (cientos de modelos por marca, con buscador), **Reparar** (guías paso a paso por falla) y **Todo Android**. Pantalla de carga con logo animado y contenido guardado para usarla sin conexión.
 
-Inspirada en la idea de Now in Android, pero ligera y en español.
+## Actualización automática en tiempo real
 
-## Servidor de noticias
+La app consulta el servidor al abrir y **cada 60 segundos** mientras está abierta, sin que toques nada, y muestra "🔴 En vivo · Actualizado HH:mm:ss". Si no hay servidor, usa su contenido local y reintenta sola.
 
-No necesita instalar nada, solo Node:
+## Servidor
+
+Solo Node, sin instalar nada:
 
 ```bash
 cd server
 node server.js
 ```
 
-Queda en `http://localhost:3000` con rutas `/api/noticias`, `/api/trucos` y `/api/todo`.
-Para publicar noticias nuevas edita `server/noticias.json` y reinicia el servidor.
+Rutas: `/api/noticias`, `/api/trucos`, `/api/modelos`, `/api/reparar`, `/api/todo`.
+
+El servidor lee los JSON en cada petición: **edita el archivo y la app lo ve en su siguiente actualización, sin reiniciar el servidor ni reinstalar la app.**
+
+- Noticias/trucos: edita `server/noticias.json`
+- Modelos: agrega entradas en `server/modelos.json` (así la lista crece sin tocar la app)
+- Reparaciones: edita `server/reparar.json`
+
+Formato de cada entrada: `{"seccion":"Modelos","titulo":"Samsung Galaxy S24","texto":"...","etiqueta":"Samsung"}`
 
 ## Conectar la app al servidor
 
-En la app, arriba, pega la URL y toca **Cargar noticias del servidor**. Ejemplos:
+En la app pega la URL base o la de noticias. Ejemplos:
 
-- Emulador Android: `http://10.0.2.2:3000/api/noticias`
+- Emulador: `http://10.0.2.2:3000/api/noticias`
 - Celular en la misma Wi-Fi: `http://IP-DE-TU-COMPU:3000/api/noticias`
-- Servidor en internet: `https://tu-servidor.com/api/noticias`
+- Internet: `https://tu-servidor.com/api/noticias`
 
-Si no hay servidor, la app muestra su contenido local y sigue funcionando.
+Para que actualice en tiempo real desde cualquier lugar, el servidor debe estar publicado en internet (por ejemplo Cloudflare, Railway o Render) y esa URL va en la app.
 
 ## Compilar el APK
 
-Con Android Studio: abre esta carpeta y pulsa Run, o Build > Build APK(s).
-
-Sin Android Studio, en GitHub ve a **Actions > Compilar APK** y descarga el artefacto `AndroidDeveloper-APK`.
+En GitHub: **Actions > Compilar APK**, descarga el artefacto `AndroidDeveloper-APK`. Se compila solo en cada push a `main`.
 
 ## Estructura
 
 - `app/` — app Android en Kotlin, sin dependencias pesadas.
-- `server/` — servidor mínimo en Node, sin dependencias.
+- `server/` — servidor Node sin dependencias + JSON de contenido.

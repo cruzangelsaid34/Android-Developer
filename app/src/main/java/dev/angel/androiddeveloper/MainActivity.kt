@@ -43,31 +43,36 @@ class MainActivity:Activity(){
  private fun mostrarApp(){
   val root=ScrollView(this); val col=LinearLayout(this); col.orientation=LinearLayout.VERTICAL; col.setPadding(36,36,36,36); root.addView(col)
   col.addView(TextView(this).apply{text="Android Developer";textSize=30f;setTextColor(Color.rgb(20,90,50))})
-  col.addView(TextView(this).apply{text="Noticias, trucos y todo sobre Android";textSize=16f})
+  col.addView(TextView(this).apply{text="Noticias, trucos, modelos y reparaciones de Android";textSize=16f})
   val tabs=LinearLayout(this); tabs.orientation=LinearLayout.HORIZONTAL
-  listOf("Noticias","Trucos","Todo Android").forEach{s->tabs.addView(Button(this).apply{text=s;setOnClickListener{seccion=s;pintar()}},LinearLayout.LayoutParams(0,ViewGroup.LayoutParams.WRAP_CONTENT,1f))}
+  listOf("Noticias","Trucos","Modelos","Reparar","Todo Android").forEach{s->tabs.addView(Button(this).apply{text=s;textSize=11f;setOnClickListener{seccion=s;pintar()}},LinearLayout.LayoutParams(0,ViewGroup.LayoutParams.WRAP_CONTENT,1f))}
   col.addView(tabs)
   val buscar=EditText(this).apply{hint="Buscar..."}
   buscar.addTextChangedListener(object:TextWatcher{override fun afterTextChanged(e:Editable?){filtro=e.toString().lowercase();pintar()} override fun beforeTextChanged(s:CharSequence?,a:Int,b:Int,c:Int){} override fun onTextChanged(s:CharSequence?,a:Int,b:Int,c:Int){}})
   col.addView(buscar)
   urlBox=EditText(this).apply{hint="URL del servidor";setText(getSharedPreferences("cfg",MODE_PRIVATE).getString("url","http://10.0.2.2:3000/api/noticias"))}
   col.addView(urlBox)
-  col.addView(Button(this).apply{text="Cargar noticias del servidor";setOnClickListener{cargar()}})
+  col.addView(Button(this).apply{text="Actualizar ahora (también se actualiza sola cada 60 s)";setOnClickListener{cargar()}})
   estado=TextView(this); col.addView(estado)
   lista=LinearLayout(this); lista.orientation=LinearLayout.VERTICAL; col.addView(lista)
   setContentView(root); pintar(); cargar()
+  val auto=android.os.Handler(android.os.Looper.getMainLooper())
+  auto.postDelayed(object:Runnable{override fun run(){cargar();auto.postDelayed(this,60000)}},60000)
  }
- private fun pintar(){lista.removeAllViews(); val datos=(remotas+locales).filter{it.seccion==seccion&&(filtro.isEmpty()||(it.titulo+" "+it.texto+" "+it.etiqueta).lowercase().contains(filtro))}
+ private fun pintar(){lista.removeAllViews(); val localesTodo=locales+modelosLocales+repararLocales; val seccionesRemotas=remotas.map{it.seccion}.toSet(); val datos=(remotas+localesTodo.filter{it.seccion !in seccionesRemotas}).filter{it.seccion==seccion&&(filtro.isEmpty()||(it.titulo+" "+it.texto+" "+it.etiqueta).lowercase().contains(filtro))}
   if(datos.isEmpty())lista.addView(TextView(this).apply{text="Sin resultados."})
   datos.forEach{val card=LinearLayout(this);card.orientation=LinearLayout.VERTICAL;card.setPadding(28,22,28,22);card.setBackgroundColor(Color.rgb(235,248,238))
    card.addView(TextView(this).apply{text=it.titulo;textSize=20f;setTextColor(Color.BLACK)})
    card.addView(TextView(this).apply{text=it.etiqueta+" · "+it.seccion;textSize=13f})
    card.addView(TextView(this).apply{text=it.texto;textSize=16f})
    val lp=LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.WRAP_CONTENT);lp.setMargins(0,0,0,22);lista.addView(card,lp)}}
- private fun cargar(){val url=urlBox.text.toString().trim();getSharedPreferences("cfg",MODE_PRIVATE).edit().putString("url",url).apply();estado.text="Buscando servidor..."
-  thread{try{val txt=URL(url).openConnection().apply{connectTimeout=4000;readTimeout=4000}.getInputStream().bufferedReader().readText()
-    val arr=try{JSONArray(txt)}catch(e:Exception){JSONObject(txt).getJSONArray("noticias")}
-    val out=mutableListOf<Item>();for(i in 0 until arr.length()){val o=arr.getJSONObject(i);out.add(Item(o.optString("seccion","Noticias"),o.optString("titulo","Sin título"),o.optString("texto",""),o.optString("etiqueta","Servidor")))}
-    runOnUiThread{remotas=out;estado.text="Servidor conectado: ${out.size} noticias.";pintar()}
-   }catch(e:Exception){runOnUiThread{estado.text="Sin servidor: mostrando contenido guardado en la app.";pintar()}}}}
+ private fun bajar(url:String,seccionDef:String):List<Item>{val txt=URL(url).openConnection().apply{connectTimeout=4000;readTimeout=4000}.getInputStream().bufferedReader().readText()
+  val arr=try{JSONArray(txt)}catch(e:Exception){JSONObject(txt).getJSONArray("noticias")}
+  val out=mutableListOf<Item>();for(i in 0 until arr.length()){val o=arr.getJSONObject(i);out.add(Item(o.optString("seccion",seccionDef),o.optString("titulo","Sin título"),o.optString("texto",""),o.optString("etiqueta","Servidor")))};return out}
+ private fun cargar(){val url=urlBox.text.toString().trim();getSharedPreferences("cfg",MODE_PRIVATE).edit().putString("url",url).apply()
+  val base=url.removeSuffix("/api/noticias").removeSuffix("/api/modelos").removeSuffix("/api/reparar").trimEnd('/')
+  thread{try{val out=bajar("$base/api/noticias","Noticias")+bajar("$base/api/modelos","Modelos")+bajar("$base/api/reparar","Reparar")
+    val hora=java.text.SimpleDateFormat("HH:mm:ss",java.util.Locale.getDefault()).format(java.util.Date())
+    runOnUiThread{remotas=out;estado.text="🔴 En vivo · Actualizado $hora · se actualiza solo cada 60 s";pintar()}
+   }catch(e:Exception){runOnUiThread{estado.text="Sin servidor: contenido guardado en la app (reintenta solo cada 60 s).";pintar()}}}}
 }
