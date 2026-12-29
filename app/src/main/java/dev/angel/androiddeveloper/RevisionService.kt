@@ -38,7 +38,7 @@ class RevisionService:JobService(){
     c.setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION),null)
     c.enableVibration(true); nm.createNotificationChannel(c)}}
   val abrir=PendingIntent.getActivity(this,0,Intent(this,MainActivity::class.java),PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-  val n=Notification.Builder(this,canal)
+  val n=(if(Build.VERSION.SDK_INT>=26)Notification.Builder(this,canal) else Notification.Builder(this))
    .setSmallIcon(android.R.drawable.ic_dialog_info)
    .setContentTitle("¡Algo nuevo en Android Developer!")
    .setContentText(if(ultimo.isNotEmpty())ultimo else "Hay contenido nuevo, entra a verlo")
@@ -48,11 +48,11 @@ class RevisionService:JobService(){
   (getSystemService(NOTIFICATION_SERVICE) as NotificationManager).notify(1,n)
  }
  companion object{
-  fun programar(ctx:Context){
+  fun programar(ctx:Context){try{
    val job=JobInfo.Builder(7,ComponentName(ctx,RevisionService::class.java))
     .setPeriodic(15*60*1000L).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setPersisted(true).build()
    (ctx.getSystemService(Context.JOB_SCHEDULER_SERVICE) as JobScheduler).schedule(job)
-  }
+  }catch(e:Throwable){}}
  }
 }
 class ArranqueReceiver:BroadcastReceiver(){

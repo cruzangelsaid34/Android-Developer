@@ -28,10 +28,10 @@ class MainActivity:Activity(){
  private var remotas=listOf<Item>()
  private val chatMensajes=mutableListOf<Pair<Boolean,String>>(false to "¡Hola! Soy el asistente de Android Developer. Pregúntame todo lo que trae Android: ajustes, funciones, versiones, cómo se usa y fallas de software. No es de marcas, es del sistema Android."); private var chatTexto=""; private var chatEsperando=false
  private var fotoBmp:android.graphics.Bitmap?=null; private var fotoPregunta=""; private var fotoRespuesta="Toma o elige una foto de un ajuste de Android o de una falla y toca Analizar. Te digo paso a paso cómo repararlo."
- override fun onCreate(b:Bundle?){super.onCreate(b)
+ override fun onCreate(b:Bundle?){super.onCreate(b);try{arranque()}catch(e:Throwable){setContentView(TextView(this).apply{text="Error al abrir: "+e.message+"\nCierra y abre la app otra vez.";textSize=18f;setPadding(48,48,48,48)})}}
+ private fun arranque(){
   val splash=LinearLayout(this); splash.orientation=LinearLayout.VERTICAL; splash.gravity=android.view.Gravity.CENTER; splash.setBackgroundColor(Color.BLACK); splash.setPadding(48,48,48,48)
-  val bytes=android.util.Base64.decode(LogoData.base64,android.util.Base64.DEFAULT)
-  val logo=ImageView(this).apply{setImageBitmap(android.graphics.BitmapFactory.decodeByteArray(bytes,0,bytes.size));layoutParams=LinearLayout.LayoutParams(520,520).apply{gravity=android.view.Gravity.CENTER}}
+  val logo=ImageView(this).apply{try{val bytes=android.util.Base64.decode(LogoData.base64,android.util.Base64.DEFAULT);setImageBitmap(android.graphics.BitmapFactory.decodeByteArray(bytes,0,bytes.size))}catch(e:Throwable){};layoutParams=LinearLayout.LayoutParams(520,520).apply{gravity=android.view.Gravity.CENTER}}
   splash.addView(logo)
   android.animation.ObjectAnimator.ofFloat(logo,"translationY",0f,-36f,0f).apply{duration=700;repeatCount=android.animation.ValueAnimator.INFINITE;start()}
   android.animation.ObjectAnimator.ofFloat(logo,"rotation",-4f,4f,-4f).apply{duration=700;repeatCount=android.animation.ValueAnimator.INFINITE;start()}
@@ -40,11 +40,9 @@ class MainActivity:Activity(){
   splash.addView(ProgressBar(this))
   splash.addView(TextView(this).apply{text="Cargando...";setTextColor(Color.WHITE);gravity=android.view.Gravity.CENTER})
   setContentView(splash)
-  android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({mostrarApp()},1800)
+  android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({try{mostrarApp()}catch(e:Throwable){setContentView(TextView(this).apply{text="Error al abrir: "+e.message;textSize=18f;setPadding(48,48,48,48)})}},1200)
  }
  private fun mostrarApp(){
-  if(android.os.Build.VERSION.SDK_INT>=33&&checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)!=android.content.pm.PackageManager.PERMISSION_GRANTED)requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS),9)
-  RevisionService.programar(this)
   val root=ScrollView(this); root.setBackgroundColor(Color.rgb(238,242,240)); val col=LinearLayout(this); col.orientation=LinearLayout.VERTICAL; col.setPadding(36,36,36,36); root.addView(col)
   col.addView(TextView(this).apply{text="Android Developer";textSize=30f;setTextColor(Color.WHITE);setBackgroundColor(Color.rgb(13,71,52));setPadding(28,24,28,8)})
   col.addView(TextView(this).apply{text="Servicio y guías Android";textSize=14f;setTextColor(Color.WHITE);setBackgroundColor(Color.rgb(13,71,52));setPadding(28,0,28,24)})
@@ -62,7 +60,8 @@ class MainActivity:Activity(){
   col.addView(Button(this).apply{text="Actualizar ahora (también se actualiza sola cada 60 s)";setOnClickListener{cargar()}})
   estado=TextView(this); col.addView(estado)
   lista=LinearLayout(this); lista.orientation=LinearLayout.VERTICAL; col.addView(lista)
-  setContentView(root); pintar(); cargar()
+  setContentView(root); try{pintar()}catch(e:Throwable){estado.text="Error: "+e.message}; try{cargar()}catch(e:Throwable){}
+  android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({try{if(android.os.Build.VERSION.SDK_INT>=33&&checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)!=android.content.pm.PackageManager.PERMISSION_GRANTED)requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS),9)}catch(e:Throwable){};try{RevisionService.programar(this)}catch(e:Throwable){}},800)
   val auto=android.os.Handler(android.os.Looper.getMainLooper())
   auto.postDelayed(object:Runnable{override fun run(){cargar();auto.postDelayed(this,60000)}},60000)
  }
