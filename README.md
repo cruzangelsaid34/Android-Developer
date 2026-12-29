@@ -1,6 +1,6 @@
 # Android Developer
 
-App Android de código abierto creada para Angel: todo sobre Android en un solo lugar, con **Noticias**, **Trucos**, **Modelos** (cientos de modelos por marca, con buscador), **Reparar** (guías paso a paso por falla: herramientas, pasos y cómo probar), **Historia** (Android 1.0 de 2008 a la actualidad) y **Todo Android**. Pantalla de carga con logo animado y contenido guardado para usarla sin conexión.
+App Android de código abierto creada para Angel: todo sobre Android en un solo lugar, con **Noticias**, **Trucos**, **Modelos** (cientos de modelos por marca, con buscador), **Reparar** (guías paso a paso por falla: herramientas, pasos y cómo probar), **Historia** (Android 1.0 de 2008 a la actualidad) y **Cómo se usa** (guías de uso paso a paso) y **Todo Android**. Pantalla de carga con logo animado y contenido guardado para usarla sin conexión.
 
 ## Actualización automática en tiempo real
 
@@ -15,7 +15,7 @@ cd server
 node server.js
 ```
 
-Rutas: `/api/noticias`, `/api/trucos`, `/api/modelos`, `/api/reparar`, `/api/historia`, `/api/todo`.
+Rutas: `/api/noticias`, `/api/trucos`, `/api/modelos`, `/api/reparar`, `/api/historia`, `/api/usar`, `/api/todo`.
 
 El servidor lee los JSON en cada petición: **edita el archivo y la app lo ve en su siguiente actualización, sin reiniciar el servidor ni reinstalar la app.**
 
@@ -23,6 +23,8 @@ El servidor lee los JSON en cada petición: **edita el archivo y la app lo ve en
 - Modelos: agrega entradas en `server/modelos.json` (así la lista crece sin tocar la app)
 - Reparaciones: edita `server/reparar.json`
 - Historia/versiones: edita `server/historia.json`
+- Cómo se usa: edita `server/comoseusa.json`
+- Fotos: cada entrada puede llevar `"foto":"https://..."` y la app la muestra en la tarjeta
 
 Formato de cada entrada: `{"seccion":"Modelos","titulo":"Samsung Galaxy S24","texto":"...","etiqueta":"Samsung"}`
 

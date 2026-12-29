@@ -3,72 +3,84 @@
   "seccion": "Reparar",
   "titulo": "Pantalla rota o no da imagen",
   "texto": "🔧 Herramientas: Ventosa, púas plásticas, destornilladores de precisión, pistola de calor o secadora suave, pegamento para pantalla.\n📋 Pasos: 1) Apaga. 2) Con garantía no abras. 3) Calienta bordes suave. 4) Despega con ventosa y púa plástica, sin metal. 5) Desconecta primero la batería. 6) Desconecta flex y prueba la pantalla nueva antes de pegar. 7) Pega y prueba táctil/brillo/huella. Varía: unos abren por atrás, otros por pantalla. Seguridad: apagado, desconecta batería antes de conectores, no abras con garantía.\n✅ Prueba: táctil en toda la pantalla, brillo, colores y huella antes de pegar.",
-  "etiqueta": "Guía"
+  "etiqueta": "Guía",
+  "foto": ""
  },
  {
   "seccion": "Reparar",
   "titulo": "Batería inflada o dura poco",
   "texto": "🔧 Herramientas: Púas plásticas, destornilladores, batería nueva del modelo exacto.\n📋 Pasos: ⚠️ Inflada: no cargues ni pinches, puede incendiarse; apaga y lleva a servicio/acopio. Cambio: calor suave, desconecta batería, jala lengüetas despacio, pon la del mismo modelo y carga completa. Seguridad: apagado, desconecta batería antes de conectores, no abras con garantía.\n✅ Prueba: carga completa y uso normal; no debe inflarse ni calentarse.",
-  "etiqueta": "Guía"
+  "etiqueta": "Guía",
+  "foto": ""
  },
  {
   "seccion": "Reparar",
   "titulo": "No carga / puerto de carga",
   "texto": "🔧 Herramientas: Cable/cargador buenos, palillo de madera, aire comprimido; flex de carga si hace falta.\n📋 Pasos: 1) Otro cable/cargador. 2) Limpia USB-C con palillo de madera y aire, sin metal. 3) Si el conector se mueve o sigue sin cargar, suele ser flex de carga o batería. Apaga y desconecta batería antes de abrir. Seguridad: apagado, desconecta batería antes de conectores, no abras con garantía.\n✅ Prueba: carga estable y la compu lo detecta por USB.",
-  "etiqueta": "Guía"
+  "etiqueta": "Guía",
+  "foto": ""
  },
  {
   "seccion": "Reparar",
   "titulo": "Bocina o micrófono no se oye",
   "texto": "🔧 Herramientas: Cepillo suave, aire; flex inferior si es hardware.\n📋 Pasos: 1) Limpia rejillas con cepillo suave. 2) Prueba altavoz y grabadora para aislar la falla. 3) Revisa permisos/No molestar. 4) Hardware: suele venir en el flex inferior, se cambia apagado. Seguridad: apagado, desconecta batería antes de conectores, no abras con garantía.\n✅ Prueba: llamada en altavoz y grabadora de voz.",
-  "etiqueta": "Guía"
+  "etiqueta": "Guía",
+  "foto": ""
  },
  {
   "seccion": "Reparar",
   "titulo": "Cámara borrosa o no abre",
   "texto": "🔧 Herramientas: Paño de microfibra; módulo de cámara si hace falta.\n📋 Pasos: 1) Limpia lente, quita funda. 2) Borra caché de Cámara. 3) Prueba frontal y trasera. 4) Si tiembla/no enfoca, módulo de cámara; no toques el lente nuevo. Seguridad: apagado, desconecta batería antes de conectores, no abras con garantía.\n✅ Prueba: fotos frontal/trasera con enfoque y flash.",
-  "etiqueta": "Guía"
+  "etiqueta": "Guía",
+  "foto": ""
  },
  {
   "seccion": "Reparar",
   "titulo": "Botones encendido/volumen",
   "texto": "🔧 Herramientas: Púas plásticas, destornilladores, flex de botones.\n📋 Pasos: 1) Quita funda y limpia. 2) Si se hunde, flex de botones o suciedad. 3) Flex pegado al marco: calor suave, sin doblarlo; prueba antes de cerrar. Seguridad: apagado, desconecta batería antes de conectores, no abras con garantía.\n✅ Prueba: encendido y volumen responden sin quedarse pegados.",
-  "etiqueta": "Guía"
+  "etiqueta": "Guía",
+  "foto": ""
  },
  {
   "seccion": "Reparar",
   "titulo": "No arranca / queda en el logo",
   "texto": "🔧 Herramientas: Cargador bueno, cable, paciencia; computadora solo si sabes flashear.\n📋 Pasos: 1) Carga 30 min, encendido 15-30 s. 2) Recovery: encendido+volumen arriba (varía por marca), borra caché si existe. 3) Fábrica borra todo: último recurso. 4) Si ni carga: batería/tarjeta. Seguridad: apagado, desconecta batería antes de conectores, no abras con garantía.\n✅ Prueba: arranca normal y abre tus apps.",
-  "etiqueta": "Guía"
+  "etiqueta": "Guía",
+  "foto": ""
  },
  {
   "seccion": "Reparar",
   "titulo": "Se mojó",
   "texto": "🔧 Herramientas: Paño seco, lugar ventilado; servicio técnico para limpieza.\n📋 Pasos: 1) Apaga ya, no cargues. 2) Quita funda/SIM, seca por fuera. 3) Nada de arroz ni secadora caliente. 4) Lugar seco 24-48 h o limpieza ultrasónica en servicio; la corrosión avanza. Seguridad: apagado, desconecta batería antes de conectores, no abras con garantía.\n✅ Prueba: todo funciona tras 24-48 h; si falla algo, no sigas cargando.",
-  "etiqueta": "Guía"
+  "etiqueta": "Guía",
+  "foto": ""
  },
  {
   "seccion": "Reparar",
   "titulo": "Se calienta mucho",
   "texto": "🔧 Herramientas: Nada al principio: quita funda y revisa apps.\n📋 Pasos: 1) Sin funda, cierra juegos, baja brillo. 2) Revisa apps que gastan batería. 3) No cargues jugando. 4) Caliente sin uso = posible batería/corto: deja de usarlo. Seguridad: apagado, desconecta batería antes de conectores, no abras con garantía.\n✅ Prueba: uso normal sin calor excesivo.",
-  "etiqueta": "Guía"
+  "etiqueta": "Guía",
+  "foto": ""
  },
  {
   "seccion": "Reparar",
   "titulo": "Wi-Fi o datos fallan",
   "texto": "🔧 Herramientas: Nada; tu contraseña Wi-Fi a la mano.\n📋 Pasos: 1) Modo avión 10 s. 2) Olvida la red y reconecta. 3) Restablece ajustes de red (borra claves Wi-Fi). 4) Revisa APN y SIM. 5) Sin redes detectadas: antena/flex. Seguridad: apagado, desconecta batería antes de conectores, no abras con garantía.\n✅ Prueba: navega con Wi-Fi y con datos.",
-  "etiqueta": "Guía"
+  "etiqueta": "Guía",
+  "foto": ""
  },
  {
   "seccion": "Reparar",
   "titulo": "Huella no funciona",
   "texto": "🔧 Herramientas: Paño limpio; tu dedo seco.\n📋 Pasos: 1) Limpia sensor/dedo y registra de nuevo. 2) Huella en pantalla tras cambio puede pedir calibración de servicio. 3) Revisa flex del sensor. Seguridad: apagado, desconecta batería antes de conectores, no abras con garantía.\n✅ Prueba: desbloquea 5 veces seguidas.",
-  "etiqueta": "Guía"
+  "etiqueta": "Guía",
+  "foto": ""
  },
  {
   "seccion": "Reparar",
   "titulo": "Almacenamiento lleno",
   "texto": "🔧 Herramientas: Nada; nube o memoria para respaldar.\n📋 Pasos: 1) Ajustes > Almacenamiento. 2) Caché de apps pesadas. 3) Fotos a nube/memoria. 4) Desinstala lo que no uses. Seguridad: apagado, desconecta batería antes de conectores, no abras con garantía.\n✅ Prueba: espacio libre en Ajustes y apps abren bien.",
-  "etiqueta": "Guía"
+  "etiqueta": "Guía",
+  "foto": ""
  }
 ]

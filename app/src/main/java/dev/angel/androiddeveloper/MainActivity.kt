@@ -11,7 +11,7 @@ import org.json.JSONObject
 import java.net.URL
 import kotlin.concurrent.thread
 
-data class Item(val seccion:String,val titulo:String,val texto:String,val etiqueta:String)
+data class Item(val seccion:String,val titulo:String,val texto:String,val etiqueta:String,val foto:String="")
 class MainActivity:Activity(){
  private var seccion="Noticias"; private var filtro=""
  private lateinit var lista:LinearLayout; private lateinit var estado:TextView; private lateinit var urlBox:EditText
@@ -41,12 +41,14 @@ class MainActivity:Activity(){
   android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({mostrarApp()},1800)
  }
  private fun mostrarApp(){
-  val root=ScrollView(this); val col=LinearLayout(this); col.orientation=LinearLayout.VERTICAL; col.setPadding(36,36,36,36); root.addView(col)
-  col.addView(TextView(this).apply{text="Android Developer";textSize=30f;setTextColor(Color.rgb(20,90,50))})
+  val root=ScrollView(this); root.setBackgroundColor(Color.rgb(238,242,240)); val col=LinearLayout(this); col.orientation=LinearLayout.VERTICAL; col.setPadding(36,36,36,36); root.addView(col)
+  col.addView(TextView(this).apply{text="Android Developer";textSize=30f;setTextColor(Color.WHITE);setBackgroundColor(Color.rgb(13,71,52));setPadding(28,24,28,8)})
+  col.addView(TextView(this).apply{text="Servicio y guías Android";textSize=14f;setTextColor(Color.WHITE);setBackgroundColor(Color.rgb(13,71,52));setPadding(28,0,28,24)})
   col.addView(TextView(this).apply{text="Noticias, trucos, modelos y reparaciones de Android";textSize=16f})
-  val tabs=LinearLayout(this); tabs.orientation=LinearLayout.HORIZONTAL
-  listOf("Noticias","Trucos","Modelos","Reparar","Historia","Todo Android").forEach{s->tabs.addView(Button(this).apply{text=s;textSize=11f;setOnClickListener{seccion=s;pintar()}},LinearLayout.LayoutParams(0,ViewGroup.LayoutParams.WRAP_CONTENT,1f))}
-  col.addView(tabs)
+  listOf(listOf("Noticias","Trucos","Modelos","Reparar"),listOf("Cómo se usa","Historia","Todo Android")).forEach{fila->
+   val tabs=LinearLayout(this); tabs.orientation=LinearLayout.HORIZONTAL
+   fila.forEach{s->tabs.addView(Button(this).apply{text=s;textSize=12f;setOnClickListener{seccion=s;pintar()}},LinearLayout.LayoutParams(0,ViewGroup.LayoutParams.WRAP_CONTENT,1f))}
+   col.addView(tabs)}
   val buscar=EditText(this).apply{hint="Buscar..."}
   buscar.addTextChangedListener(object:TextWatcher{override fun afterTextChanged(e:Editable?){filtro=e.toString().lowercase();pintar()} override fun beforeTextChanged(s:CharSequence?,a:Int,b:Int,c:Int){} override fun onTextChanged(s:CharSequence?,a:Int,b:Int,c:Int){}})
   col.addView(buscar)
@@ -59,19 +61,21 @@ class MainActivity:Activity(){
   val auto=android.os.Handler(android.os.Looper.getMainLooper())
   auto.postDelayed(object:Runnable{override fun run(){cargar();auto.postDelayed(this,60000)}},60000)
  }
- private fun pintar(){lista.removeAllViews(); val localesTodo=locales+modelosLocales+repararLocales+historiaLocales; val seccionesRemotas=remotas.map{it.seccion}.toSet(); val datos=(remotas+localesTodo.filter{it.seccion !in seccionesRemotas}).filter{it.seccion==seccion&&(filtro.isEmpty()||(it.titulo+" "+it.texto+" "+it.etiqueta).lowercase().contains(filtro))}
+ private fun pintar(){lista.removeAllViews(); val localesTodo=locales+modelosLocales+repararLocales+historiaLocales+usoLocales; val seccionesRemotas=remotas.map{it.seccion}.toSet(); val datos=(remotas+localesTodo.filter{it.seccion !in seccionesRemotas}).filter{it.seccion==seccion&&(filtro.isEmpty()||(it.titulo+" "+it.texto+" "+it.etiqueta).lowercase().contains(filtro))}
   if(datos.isEmpty())lista.addView(TextView(this).apply{text="Sin resultados."})
-  datos.forEach{val card=LinearLayout(this);card.orientation=LinearLayout.VERTICAL;card.setPadding(28,22,28,22);card.setBackgroundColor(Color.rgb(235,248,238))
+  datos.forEach{val card=LinearLayout(this);card.orientation=LinearLayout.VERTICAL;card.setPadding(28,22,28,22);card.setBackgroundColor(Color.WHITE);card.elevation=6f
    card.addView(TextView(this).apply{text=it.titulo;textSize=20f;setTextColor(Color.BLACK)})
    card.addView(TextView(this).apply{text=it.etiqueta+" · "+it.seccion;textSize=13f})
+   if(it.foto.isNotEmpty()){val img=ImageView(this);img.layoutParams=LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,520);img.scaleType=ImageView.ScaleType.CENTER_CROP;card.addView(img)
+    thread{try{val bmp=android.graphics.BitmapFactory.decodeStream(URL(it.foto).openStream());runOnUiThread{img.setImageBitmap(bmp)}}catch(e:Exception){}}}
    card.addView(TextView(this).apply{text=it.texto;textSize=16f})
    val lp=LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.WRAP_CONTENT);lp.setMargins(0,0,0,22);lista.addView(card,lp)}}
  private fun bajar(url:String,seccionDef:String):List<Item>{val txt=URL(url).openConnection().apply{connectTimeout=4000;readTimeout=4000}.getInputStream().bufferedReader().readText()
   val arr=try{JSONArray(txt)}catch(e:Exception){JSONObject(txt).getJSONArray("noticias")}
-  val out=mutableListOf<Item>();for(i in 0 until arr.length()){val o=arr.getJSONObject(i);out.add(Item(o.optString("seccion",seccionDef),o.optString("titulo","Sin título"),o.optString("texto",""),o.optString("etiqueta","Servidor")))};return out}
+  val out=mutableListOf<Item>();for(i in 0 until arr.length()){val o=arr.getJSONObject(i);out.add(Item(o.optString("seccion",seccionDef),o.optString("titulo","Sin título"),o.optString("texto",""),o.optString("etiqueta","Servidor"),o.optString("foto","")))};return out}
  private fun cargar(){val url=urlBox.text.toString().trim();getSharedPreferences("cfg",MODE_PRIVATE).edit().putString("url",url).apply()
   val base=url.removeSuffix("/api/noticias").removeSuffix("/api/modelos").removeSuffix("/api/reparar").removeSuffix("/api/historia").trimEnd('/')
-  thread{try{val out=bajar("$base/api/noticias","Noticias")+bajar("$base/api/modelos","Modelos")+bajar("$base/api/reparar","Reparar")+bajar("$base/api/historia","Historia")
+  thread{try{val out=bajar("$base/api/noticias","Noticias")+bajar("$base/api/modelos","Modelos")+bajar("$base/api/reparar","Reparar")+bajar("$base/api/historia","Historia")+bajar("$base/api/usar","Cómo se usa")
     val hora=java.text.SimpleDateFormat("HH:mm:ss",java.util.Locale.getDefault()).format(java.util.Date())
     runOnUiThread{remotas=out;estado.text="🔴 En vivo · Actualizado $hora · se actualiza solo cada 60 s";pintar()}
    }catch(e:Exception){runOnUiThread{estado.text="Sin servidor: contenido guardado en la app (reintenta solo cada 60 s).";pintar()}}}}

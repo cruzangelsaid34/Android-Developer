@@ -3,144 +3,168 @@
   "seccion": "Historia",
   "titulo": "Android 1.0 (2008)",
   "texto": "El primero, en el HTC Dream/G1: Android Market, Gmail, Maps y navegador.",
-  "etiqueta": "2008"
+  "etiqueta": "2008",
+  "foto": ""
  },
  {
   "seccion": "Historia",
   "titulo": "Android 1.1 (2009)",
   "texto": "Correcciones y adjuntos en mensajes.",
-  "etiqueta": "2009"
+  "etiqueta": "2009",
+  "foto": ""
  },
  {
   "seccion": "Historia",
   "titulo": "Android 1.5 Cupcake (2009)",
   "texto": "Teclado en pantalla, widgets y grabación de video.",
-  "etiqueta": "Cupcake"
+  "etiqueta": "Cupcake",
+  "foto": ""
  },
  {
   "seccion": "Historia",
   "titulo": "Android 1.6 Donut (2009)",
   "texto": "Búsqueda universal y soporte CDMA.",
-  "etiqueta": "Donut"
+  "etiqueta": "Donut",
+  "foto": ""
  },
  {
   "seccion": "Historia",
   "titulo": "Android 2.0–2.1 Eclair (2009)",
   "texto": "Google Maps con navegación, fondos animados, multitáctil.",
-  "etiqueta": "Eclair"
+  "etiqueta": "Eclair",
+  "foto": ""
  },
  {
   "seccion": "Historia",
   "titulo": "Android 2.2 Froyo (2010)",
   "texto": "Mucho más rápido (JIT), hotspot Wi-Fi, Flash.",
-  "etiqueta": "Froyo"
+  "etiqueta": "Froyo",
+  "foto": ""
  },
  {
   "seccion": "Historia",
   "titulo": "Android 2.3 Gingerbread (2010)",
   "texto": "NFC, cámara frontal, mejor batería y juegos.",
-  "etiqueta": "Gingerbread"
+  "etiqueta": "Gingerbread",
+  "foto": ""
  },
  {
   "seccion": "Historia",
   "titulo": "Android 3.0 Honeycomb (2011)",
   "texto": "Solo tablets: interfaz holográfica, barra del sistema.",
-  "etiqueta": "Honeycomb"
+  "etiqueta": "Honeycomb",
+  "foto": ""
  },
  {
   "seccion": "Historia",
   "titulo": "Android 4.0 Ice Cream Sandwich (2011)",
   "texto": "Une celular y tablet, desbloqueo facial, datos móviles medidos.",
-  "etiqueta": "Ice Cream Sandwich"
+  "etiqueta": "Ice Cream Sandwich",
+  "foto": ""
  },
  {
   "seccion": "Historia",
   "titulo": "Android 4.1–4.3 Jelly Bean (2012)",
   "texto": "Project Butter: todo más fluido; Google Now y perfiles.",
-  "etiqueta": "Jelly Bean"
+  "etiqueta": "Jelly Bean",
+  "foto": ""
  },
  {
   "seccion": "Historia",
   "titulo": "Android 4.4 KitKat (2013)",
   "texto": "Corre en celulares con poca RAM, modo inmersivo, imprimir.",
-  "etiqueta": "KitKat"
+  "etiqueta": "KitKat",
+  "foto": ""
  },
  {
   "seccion": "Historia",
   "titulo": "Android 5.0 Lollipop (2014)",
   "texto": "Material Design, notificaciones en pantalla de bloqueo, ART.",
-  "etiqueta": "Lollipop"
+  "etiqueta": "Lollipop",
+  "foto": ""
  },
  {
   "seccion": "Historia",
   "titulo": "Android 6.0 Marshmallow (2015)",
   "texto": "Permisos por app, Doze para batería, huella nativa, USB-C.",
-  "etiqueta": "Marshmallow"
+  "etiqueta": "Marshmallow",
+  "foto": ""
  },
  {
   "seccion": "Historia",
   "titulo": "Android 7.0 Nougat (2016)",
   "texto": "Pantalla dividida, respuesta rápida en notificaciones, Vulkan.",
-  "etiqueta": "Nougat"
+  "etiqueta": "Nougat",
+  "foto": ""
  },
  {
   "seccion": "Historia",
   "titulo": "Android 8.0 Oreo (2017)",
   "texto": "Picture-in-picture, canales de notificación, arranque más rápido.",
-  "etiqueta": "Oreo"
+  "etiqueta": "Oreo",
+  "foto": ""
  },
  {
   "seccion": "Historia",
   "titulo": "Android 9 Pie (2018)",
   "texto": "Gestos, bienestar digital, batería adaptativa, muescas (notch).",
-  "etiqueta": "Pie"
+  "etiqueta": "Pie",
+  "foto": ""
  },
  {
   "seccion": "Historia",
   "titulo": "Android 10 (2019)",
   "texto": "Sin nombre dulce público: modo oscuro, gestos completos, privacidad.",
-  "etiqueta": "2019"
+  "etiqueta": "2019",
+  "foto": ""
  },
  {
   "seccion": "Historia",
   "titulo": "Android 11 (2020)",
   "texto": "Burbujas de chat, controles de casa, permisos de un solo uso.",
-  "etiqueta": "2020"
+  "etiqueta": "2020",
+  "foto": ""
  },
  {
   "seccion": "Historia",
   "titulo": "Android 12 (2021)",
   "texto": "Material You: colores según tu fondo, widgets nuevos, privacidad.",
-  "etiqueta": "2021"
+  "etiqueta": "2021",
+  "foto": ""
  },
  {
   "seccion": "Historia",
   "titulo": "Android 13 (2022)",
   "texto": "Idioma por app, Bluetooth LE Audio, foto picker seguro.",
-  "etiqueta": "2022"
+  "etiqueta": "2022",
+  "foto": ""
  },
  {
   "seccion": "Historia",
   "titulo": "Android 14 (2023)",
   "texto": "Personalización pantalla de bloqueo, Health Connect, passkeys.",
-  "etiqueta": "2023"
+  "etiqueta": "2023",
+  "foto": ""
  },
  {
   "seccion": "Historia",
   "titulo": "Android 15 (2024)",
   "texto": "Espacio privado, archivar apps, mejor cámara y pagos NFC.",
-  "etiqueta": "2024"
+  "etiqueta": "2024",
+  "foto": ""
  },
  {
   "seccion": "Historia",
   "titulo": "Android 16 (2025)",
   "texto": "Notificaciones en vivo, fotos Ultra HDR, seguridad avanzada.",
-  "etiqueta": "2025"
+  "etiqueta": "2025",
+  "foto": ""
  },
  {
   "seccion": "Historia",
   "titulo": "Android 17 (2026)",
   "texto": "Actual al 2026-12-28 según fuentes web: burbujas de apps/multitarea, privacidad y anti-robo; primero Pixel desde serie 6, demás marcas gradual. Dato editable en el servidor.",
-  "etiqueta": "Cinnamon Bun (nombre en clave)"
+  "etiqueta": "Cinnamon Bun (nombre en clave)",
+  "foto": ""
  }
 ]
