@@ -9,6 +9,7 @@ http.createServer((req,res)=>{res.setHeader('Access-Control-Allow-Origin','*');r
  if(req.url==='/api/trucos')return res.end(JSON.stringify(noticias.trucos||[]));
  if(req.url==='/api/modelos')return res.end(JSON.stringify(leer('modelos.json')));
  if(req.url==='/api/reparar')return res.end(JSON.stringify(leer('reparar.json')));
- if(req.url==='/api/todo')return res.end(JSON.stringify({noticias:noticias.noticias||[],trucos:noticias.trucos||[],modelos:leer('modelos.json'),reparar:leer('reparar.json')}));
- if(req.url==='/')return res.end(JSON.stringify({app:'Android Developer',rutas:['/api/noticias','/api/trucos','/api/modelos','/api/reparar','/api/todo']}));
+ if(req.url==='/api/historia')return res.end(JSON.stringify(leer('historia.json')));
+ if(req.url==='/api/todo')return res.end(JSON.stringify({noticias:noticias.noticias||[],trucos:noticias.trucos||[],modelos:leer('modelos.json'),reparar:leer('reparar.json'),historia:leer('historia.json')}));
+ if(req.url==='/')return res.end(JSON.stringify({app:'Android Developer',rutas:['/api/noticias','/api/trucos','/api/modelos','/api/reparar','/api/historia','/api/todo']}));
  res.statusCode=404;res.end(JSON.stringify({error:'No encontrado'}));}).listen(port,()=>console.log('Android Developer server en http://localhost:'+port));
