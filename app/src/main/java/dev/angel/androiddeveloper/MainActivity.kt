@@ -53,7 +53,7 @@ class MainActivity:Activity(){
   buscar.addTextChangedListener(object:TextWatcher{override fun afterTextChanged(e:Editable?){filtro=e.toString().lowercase();pintar()} override fun beforeTextChanged(s:CharSequence?,a:Int,b:Int,c:Int){} override fun onTextChanged(s:CharSequence?,a:Int,b:Int,c:Int){}})
   col.addView(buscar)
   col.addView(Button(this).apply{text="Buscar en developer.android.com";setOnClickListener{val q=java.net.URLEncoder.encode(buscar.text.toString(),"UTF-8");startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW,android.net.Uri.parse("https://developer.android.com/s/results?q=$q")))}})
-  urlBox=EditText(this).apply{hint="URL del servidor";setText(getSharedPreferences("cfg",MODE_PRIVATE).getString("url","http://10.0.2.2:3000/api/noticias"))}
+  urlBox=EditText(this).apply{hint="URL del servidor";setText(getSharedPreferences("cfg",MODE_PRIVATE).getString("url2","https://android-developer.cruzangelsaid34.workers.dev/api/noticias"))}
   col.addView(urlBox)
   col.addView(Button(this).apply{text="Actualizar ahora (también se actualiza sola cada 60 s)";setOnClickListener{cargar()}})
   estado=TextView(this); col.addView(estado)
@@ -75,7 +75,7 @@ class MainActivity:Activity(){
  private fun bajar(url:String,seccionDef:String):List<Item>{val txt=URL(url).openConnection().apply{connectTimeout=4000;readTimeout=4000}.getInputStream().bufferedReader().readText()
   val arr=try{JSONArray(txt)}catch(e:Exception){JSONObject(txt).getJSONArray("noticias")}
   val out=mutableListOf<Item>();for(i in 0 until arr.length()){val o=arr.getJSONObject(i);out.add(Item(o.optString("seccion",seccionDef),o.optString("titulo","Sin título"),o.optString("texto",""),o.optString("etiqueta","Servidor"),o.optString("foto",""),o.optString("enlace","")))};return out}
- private fun cargar(){val url=urlBox.text.toString().trim();getSharedPreferences("cfg",MODE_PRIVATE).edit().putString("url",url).apply()
+ private fun cargar(){val url=urlBox.text.toString().trim();getSharedPreferences("cfg",MODE_PRIVATE).edit().putString("url2",url).apply()
   val base=url.removeSuffix("/api/noticias").removeSuffix("/api/modelos").removeSuffix("/api/reparar").removeSuffix("/api/historia").trimEnd('/')
   thread{try{val out=bajar("$base/api/noticias","Noticias")+bajar("$base/api/modelos","Modelos")+bajar("$base/api/reparar","Reparar")+bajar("$base/api/historia","Historia")+bajar("$base/api/usar","Cómo se usa")+bajar("$base/api/paginas","Páginas")
     val hora=java.text.SimpleDateFormat("HH:mm:ss",java.util.Locale.getDefault()).format(java.util.Date())

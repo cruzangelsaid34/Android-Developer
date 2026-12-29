@@ -47,3 +47,13 @@ En GitHub: **Actions > Compilar APK**, descarga el artefacto `AndroidDeveloper-A
 
 - `app/` — app Android en Kotlin, sin dependencias pesadas.
 - `server/` — servidor Node sin dependencias + JSON de contenido.
+
+## Servidor público (tiempo real)
+
+El servidor ya está publicado en Cloudflare Workers:
+
+**https://android-developer.cruzangelsaid34.workers.dev**
+
+Rutas: `/api/noticias`, `/api/trucos`, `/api/modelos`, `/api/reparar`, `/api/historia`, `/api/usar`, `/api/paginas`, `/api/todo`.
+
+La app ya trae esa URL por defecto y se actualiza sola cada 60 segundos desde cualquier lugar. El Worker lee los JSON de este repo (`server/*.json`) en cada petición: editas un JSON aquí en GitHub y la app lo ve en su siguiente actualización, sin reinstalar. El código del Worker está en `server/worker.js`.
