@@ -1,6 +1,9 @@
 package dev.angel.androiddeveloper
 import android.app.Activity
 import android.graphics.Color
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
+import android.view.View
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -15,6 +18,13 @@ data class Item(val seccion:String,val titulo:String,val texto:String,val etique
 class MainActivity:Activity(){
  private var seccion="Noticias"; private var filtro=""
  private lateinit var lista:LinearLayout; private lateinit var estado:TextView; private lateinit var urlBox:EditText
+ private val chips=mutableMapOf<String,TextView>()
+ private fun dp(v:Int)=(v*resources.displayMetrics.density).toInt()
+ private fun fondo(c:Int,r:Int,borde:Int=0)=GradientDrawable().apply{shape=GradientDrawable.RECTANGLE;setColor(c);cornerRadius=dp(r).toFloat();if(borde!=0)setStroke(dp(1),borde)}
+ private fun tv(t:String,sz:Float,c:Int=Color.rgb(232,245,233),bold:Boolean=false)=TextView(this).apply{text=t;textSize=sz;setTextColor(c);typeface=Typeface.create("sans-serif",if(bold)Typeface.BOLD else Typeface.NORMAL)}
+ private fun btn(t:String,primario:Boolean,accion:()->Unit)=Button(this).apply{text=t;isAllCaps=false;textSize=15f;typeface=Typeface.create("sans-serif",Typeface.BOLD);setTextColor(if(primario)Color.BLACK else Color.rgb(61,220,132));background=fondo(if(primario)Color.rgb(61,220,132) else Color.rgb(10,15,10),24,if(primario)0 else Color.rgb(46,125,50));setPadding(dp(18),dp(10),dp(18),dp(10));stateListAnimator=null;setOnClickListener{accion()}}
+ private fun campo(h:String)=EditText(this).apply{hint=h;textSize=16f;typeface=Typeface.create("sans-serif",Typeface.NORMAL);setTextColor(Color.rgb(232,245,233));setHintTextColor(Color.rgb(140,160,145));background=fondo(Color.rgb(17,23,17),24,Color.rgb(46,125,50));setPadding(dp(18),dp(12),dp(18),dp(12))}
+ private fun pintarChips(){chips.forEach{(nombre,chip)->val activo=nombre==seccion;chip.setTextColor(if(activo)Color.BLACK else Color.rgb(61,220,132));chip.background=fondo(if(activo)Color.rgb(61,220,132) else Color.rgb(10,15,10),20,if(activo)0 else Color.rgb(46,125,50))}}
  private val locales=listOf(
   Item("Noticias","Bienvenido a Android Developer","Noticias, trucos y todo lo relacionado con Android en un solo lugar. Conecta el servidor para actualizar las noticias sin reinstalar la app.","Inicio"),
   Item("Noticias","Android sigue creciendo","Sigue aquí novedades de versiones, seguridad, apps y dispositivos Android.","Android"),
@@ -35,7 +45,7 @@ class MainActivity:Activity(){
   splash.addView(logo)
   android.animation.ObjectAnimator.ofFloat(logo,"translationY",0f,-36f,0f).apply{duration=700;repeatCount=android.animation.ValueAnimator.INFINITE;start()}
   android.animation.ObjectAnimator.ofFloat(logo,"rotation",-4f,4f,-4f).apply{duration=700;repeatCount=android.animation.ValueAnimator.INFINITE;start()}
-  splash.addView(TextView(this).apply{text="Android Developer";textSize=32f;setTextColor(Color.WHITE);gravity=android.view.Gravity.CENTER})
+  splash.addView(tv("Android Developer",30f,Color.WHITE,true).apply{gravity=android.view.Gravity.CENTER})
   splash.addView(TextView(this).apply{text="Noticias, trucos y todo sobre Android";textSize=16f;setTextColor(Color.WHITE);gravity=android.view.Gravity.CENTER})
   splash.addView(ProgressBar(this))
   splash.addView(TextView(this).apply{text="Cargando...";setTextColor(Color.WHITE);gravity=android.view.Gravity.CENTER})
@@ -43,52 +53,66 @@ class MainActivity:Activity(){
   android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({try{mostrarApp()}catch(e:Throwable){setContentView(TextView(this).apply{text="Error al abrir: "+e.message;textSize=18f;setPadding(48,48,48,48)})}},1200)
  }
  private fun mostrarApp(){
-  val root=ScrollView(this); root.setBackgroundColor(Color.rgb(238,242,240)); val col=LinearLayout(this); col.orientation=LinearLayout.VERTICAL; col.setPadding(36,36,36,36); root.addView(col)
-  col.addView(TextView(this).apply{text="Android Developer";textSize=30f;setTextColor(Color.WHITE);setBackgroundColor(Color.rgb(13,71,52));setPadding(28,24,28,8)})
-  col.addView(TextView(this).apply{text="Servicio y guías Android";textSize=14f;setTextColor(Color.WHITE);setBackgroundColor(Color.rgb(13,71,52));setPadding(28,0,28,24)})
-  col.addView(TextView(this).apply{text="Noticias, trucos, modelos y reparaciones de Android";textSize=16f})
-  listOf(listOf("Noticias","Trucos","Modelos","Reparar"),listOf("Cómo se usa","Historia","Páginas","Todo Android","Foto","Chat")).forEach{fila->
+  val root=ScrollView(this); root.setBackgroundColor(Color.BLACK); val col=LinearLayout(this); col.orientation=LinearLayout.VERTICAL; root.addView(col)
+  val cab=LinearLayout(this); cab.orientation=LinearLayout.HORIZONTAL; cab.gravity=android.view.Gravity.CENTER_VERTICAL; cab.setBackgroundColor(Color.BLACK); cab.setPadding(dp(16),dp(14),dp(16),dp(14)); cab.elevation=dp(2).toFloat()
+  val logoMini=ImageView(this).apply{try{val bytes=android.util.Base64.decode(LogoData.base64,android.util.Base64.DEFAULT);setImageBitmap(android.graphics.BitmapFactory.decodeByteArray(bytes,0,bytes.size))}catch(e:Throwable){};layoutParams=LinearLayout.LayoutParams(dp(48),dp(48))}
+  cab.addView(logoMini)
+  val titulos=LinearLayout(this); titulos.orientation=LinearLayout.VERTICAL; titulos.setPadding(dp(12),0,0,0)
+  titulos.addView(tv("Android Developer",22f,Color.rgb(232,245,233),true))
+  titulos.addView(tv("Servicio y guías Android",13f,Color.rgb(165,190,170)))
+  cab.addView(titulos); col.addView(cab)
+  col.addView(View(this).apply{setBackgroundColor(Color.rgb(61,220,132));layoutParams=LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,dp(3))})
+  val cuerpo=LinearLayout(this); cuerpo.orientation=LinearLayout.VERTICAL; cuerpo.setPadding(dp(16),dp(16),dp(16),dp(24)); col.addView(cuerpo)
+  cuerpo.addView(tv("Todo sobre Android",26f,Color.rgb(232,245,233),true))
+  cuerpo.addView(tv("Noticias, trucos, modelos, reparaciones y guías del sistema Android.",15f,Color.rgb(165,190,170)).apply{setPadding(0,dp(4),0,dp(14))})
+  listOf("Noticias","Trucos","Modelos","Reparar","Cómo se usa","Historia","Páginas","Todo Android","Foto","Chat").chunked(5).forEach{fila->
    val tabs=LinearLayout(this); tabs.orientation=LinearLayout.HORIZONTAL
-   fila.forEach{s->tabs.addView(Button(this).apply{text=s;textSize=12f;setOnClickListener{seccion=s;pintar()}},LinearLayout.LayoutParams(0,ViewGroup.LayoutParams.WRAP_CONTENT,1f))}
-   col.addView(tabs)}
-  val buscar=EditText(this).apply{hint="Buscar..."}
+   fila.forEach{s->val chip=tv(s,14f,Color.rgb(200,220,205),true).apply{setPadding(dp(14),dp(8),dp(14),dp(8));isClickable=true;setOnClickListener{seccion=s;pintarChips();pintar()}}
+    chips[s]=chip; val lp=LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,ViewGroup.LayoutParams.WRAP_CONTENT); lp.setMargins(0,0,dp(8),dp(8)); tabs.addView(chip,lp)}
+   cuerpo.addView(tabs)}
+  pintarChips()
+  val buscar=campo("🔍  Buscar en la app...")
   buscar.addTextChangedListener(object:TextWatcher{override fun afterTextChanged(e:Editable?){filtro=e.toString().lowercase();pintar()} override fun beforeTextChanged(s:CharSequence?,a:Int,b:Int,c:Int){} override fun onTextChanged(s:CharSequence?,a:Int,b:Int,c:Int){}})
-  col.addView(buscar)
-  col.addView(Button(this).apply{text="Buscar en developer.android.com";setOnClickListener{val q=java.net.URLEncoder.encode(buscar.text.toString(),"UTF-8");startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW,android.net.Uri.parse("https://developer.android.com/s/results?q=$q")))}})
-  urlBox=EditText(this).apply{hint="URL del servidor";setText(getSharedPreferences("cfg",MODE_PRIVATE).getString("url2","https://android-developer.cruzangelsaid34.workers.dev/api/noticias"))}
-  col.addView(urlBox)
-  col.addView(Button(this).apply{text="Actualizar ahora (también se actualiza sola cada 60 s)";setOnClickListener{cargar()}})
-  estado=TextView(this); col.addView(estado)
-  lista=LinearLayout(this); lista.orientation=LinearLayout.VERTICAL; col.addView(lista)
+  cuerpo.addView(buscar,LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.WRAP_CONTENT).apply{setMargins(0,dp(6),0,dp(10))})
+  cuerpo.addView(btn("Buscar en developer.android.com",true){val q=java.net.URLEncoder.encode(buscar.text.toString(),"UTF-8");startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW,android.net.Uri.parse("https://developer.android.com/s/results?q=$q")))})
+  val filaAcciones=LinearLayout(this); filaAcciones.orientation=LinearLayout.HORIZONTAL; filaAcciones.gravity=android.view.Gravity.CENTER_VERTICAL
+  filaAcciones.addView(btn("↻ Actualizar ahora",false){cargar()})
+  estado=tv("",12f,Color.rgb(165,190,170)).apply{setPadding(dp(12),0,0,0)}
+  filaAcciones.addView(estado)
+  cuerpo.addView(filaAcciones,LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.WRAP_CONTENT).apply{setMargins(0,dp(10),0,dp(4))})
+  urlBox=campo("URL del servidor").apply{setText(getSharedPreferences("cfg",MODE_PRIVATE).getString("url2","https://android-developer.cruzangelsaid34.workers.dev/api/noticias"));visibility=View.GONE;textSize=13f}
+  val ajuste=tv("⚙ Servidor",12f,Color.rgb(140,160,145)).apply{setPadding(0,dp(6),0,dp(10));isClickable=true;setOnClickListener{urlBox.visibility=if(urlBox.visibility==View.GONE)View.VISIBLE else View.GONE}}
+  cuerpo.addView(ajuste); cuerpo.addView(urlBox)
+  lista=LinearLayout(this); lista.orientation=LinearLayout.VERTICAL; cuerpo.addView(lista)
   setContentView(root); try{pintar()}catch(e:Throwable){estado.text="Error: "+e.message}; try{cargar()}catch(e:Throwable){}
   android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({try{if(android.os.Build.VERSION.SDK_INT>=33&&checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)!=android.content.pm.PackageManager.PERMISSION_GRANTED)requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS),9)}catch(e:Throwable){};try{RevisionService.programar(this)}catch(e:Throwable){}},800)
   val auto=android.os.Handler(android.os.Looper.getMainLooper())
   auto.postDelayed(object:Runnable{override fun run(){cargar();auto.postDelayed(this,60000)}},60000)
  }
  private fun pintar(){lista.removeAllViews(); if(seccion=="Foto"){pintarFoto();return}; if(seccion=="Chat"){pintarChat();return}; val localesTodo=locales+modelosLocales+repararLocales+historiaLocales+usoLocales+paginasLocales; val seccionesRemotas=remotas.map{it.seccion}.toSet(); val datos=(remotas+localesTodo.filter{it.seccion !in seccionesRemotas}).filter{it.seccion==seccion&&(filtro.isEmpty()||(it.titulo+" "+it.texto+" "+it.etiqueta).lowercase().contains(filtro))}
-  if(datos.isEmpty())lista.addView(TextView(this).apply{text="Sin resultados."})
-  datos.forEach{val card=LinearLayout(this);card.orientation=LinearLayout.VERTICAL;card.setPadding(28,22,28,22);card.setBackgroundColor(Color.WHITE);card.elevation=6f
-   card.addView(TextView(this).apply{text=it.titulo;textSize=20f;setTextColor(Color.BLACK)})
-   card.addView(TextView(this).apply{text=it.etiqueta+" · "+it.seccion;textSize=13f})
+  if(datos.isEmpty())lista.addView(tv("Sin resultados.",15f,Color.rgb(165,190,170)))
+  datos.forEach{val card=LinearLayout(this);card.orientation=LinearLayout.VERTICAL;card.setPadding(dp(18),dp(16),dp(18),dp(16));card.background=fondo(Color.rgb(17,23,17),16,Color.rgb(46,125,50));card.elevation=dp(2).toFloat()
+   card.addView(tv(it.titulo,18f,Color.rgb(232,245,233),true))
+   card.addView(tv(it.etiqueta.uppercase()+" · "+it.seccion.uppercase(),11f,Color.rgb(61,220,132),true).apply{setPadding(0,dp(4),0,dp(8))})
    if(it.foto.isNotEmpty()){val img=ImageView(this);img.layoutParams=LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,520);img.scaleType=ImageView.ScaleType.CENTER_CROP;card.addView(img)
     thread{try{val bmp=android.graphics.BitmapFactory.decodeStream(URL(it.foto).openStream());runOnUiThread{img.setImageBitmap(bmp)}}catch(e:Exception){}}}
-   card.addView(TextView(this).apply{text=it.texto;textSize=16f})
-   val enlaceItem=it.enlace; if(enlaceItem.isNotEmpty())card.addView(Button(this).apply{text="Abrir página";setOnClickListener{startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW,android.net.Uri.parse(enlaceItem)))}})
-   val lp=LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.WRAP_CONTENT);lp.setMargins(0,0,0,22);lista.addView(card,lp)}}
+   card.addView(tv(it.texto,15f,Color.rgb(200,220,205)))
+   val enlaceItem=it.enlace; if(enlaceItem.isNotEmpty())card.addView(btn("Abrir página ↗",false){startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW,android.net.Uri.parse(enlaceItem)))},LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,ViewGroup.LayoutParams.WRAP_CONTENT).apply{setMargins(0,dp(12),0,0)})
+   val lp=LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.WRAP_CONTENT);lp.setMargins(0,0,0,dp(12));lista.addView(card,lp)}}
 
 
  private fun pintarChat(){
-  lista.addView(TextView(this).apply{text="💬 Chat de Android";textSize=22f;setTextColor(Color.BLACK)})
-  lista.addView(TextView(this).apply{text="Todo lo que trae Android, el sistema. Pregunta lo que quieras: ajustes, funciones, versiones y cómo se usa.";textSize=15f})
+  lista.addView(tv("💬 Chat de Android",22f,Color.rgb(232,245,233),true))
+  lista.addView(tv("Todo lo que trae Android, el sistema. Pregunta lo que quieras: ajustes, funciones, versiones y cómo se usa.",15f,Color.rgb(165,190,170)).apply{setPadding(0,dp(4),0,dp(10))})
   chatMensajes.forEach{(esUsuario,msg)->
-   val burbuja=TextView(this).apply{text=(if(esUsuario)"Tú: " else "Android Developer: ")+msg;textSize=16f;setTextColor(Color.BLACK);setPadding(24,18,24,18);setBackgroundColor(if(esUsuario)Color.rgb(200,230,201) else Color.WHITE)}
-   val lp=LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.WRAP_CONTENT);lp.setMargins(if(esUsuario)90 else 0,10,if(esUsuario)0 else 90,10)
+   val burbuja=tv((if(esUsuario)"Tú: " else "Android Developer: ")+msg,15f,Color.rgb(232,245,233)).apply{setPadding(dp(14),dp(10),dp(14),dp(10));background=fondo(if(esUsuario)Color.rgb(27,94,32) else Color.rgb(17,23,17),16,if(esUsuario)0 else Color.rgb(46,125,50))}
+   val lp=LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.WRAP_CONTENT);lp.setMargins(if(esUsuario)dp(48) else 0,dp(6),if(esUsuario)0 else dp(48),dp(6))
    lista.addView(burbuja,lp)}
   if(chatEsperando)lista.addView(TextView(this).apply{text="Pensando... 🤔";textSize=15f;setPadding(8,10,8,10)})
-  val entrada=EditText(this).apply{hint="Escribe tu pregunta de Android...";setText(chatTexto);setSelection(chatTexto.length)}
+  val entrada=campo("Escribe tu pregunta de Android...").apply{setText(chatTexto);setSelection(chatTexto.length)}
   entrada.addTextChangedListener(object:TextWatcher{override fun afterTextChanged(e:Editable?){chatTexto=e.toString()} override fun beforeTextChanged(s:CharSequence?,a:Int,b:Int,c:Int){} override fun onTextChanged(s:CharSequence?,a:Int,b:Int,c:Int){}})
   lista.addView(entrada)
-  lista.addView(Button(this).apply{text="Enviar";isEnabled=!chatEsperando;setOnClickListener{enviarChat()}})
+  lista.addView(btn("Enviar",true){enviarChat()}.apply{isEnabled=!chatEsperando},LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.WRAP_CONTENT).apply{setMargins(0,dp(10),0,0)})
  }
  private fun enviarChat(){
   val pregunta=chatTexto.trim()
@@ -110,19 +134,19 @@ class MainActivity:Activity(){
   runOnUiThread{chatEsperando=false;chatMensajes.add(false to respuesta);if(seccion=="Chat")pintar()}}
  }
  private fun pintarFoto(){
-  lista.addView(TextView(this).apply{text="📷 Diagnóstico por foto";textSize=22f;setTextColor(Color.BLACK)})
-  lista.addView(TextView(this).apply{text="Toma o elige una foto de un ajuste de Android o de una falla. La IA la revisa y te dice paso a paso cómo repararlo.";textSize=15f})
+  lista.addView(tv("📷 Diagnóstico por foto",22f,Color.rgb(232,245,233),true))
+  lista.addView(tv("Toma o elige una foto de un ajuste de Android o de una falla. La IA la revisa y te dice paso a paso cómo repararlo.",15f,Color.rgb(165,190,170)).apply{setPadding(0,dp(4),0,dp(10))})
   val img=ImageView(this); img.layoutParams=LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,700); img.scaleType=ImageView.ScaleType.CENTER_CROP
   fotoBmp?.let{img.setImageBitmap(it)}; lista.addView(img)
   val fila=LinearLayout(this); fila.orientation=LinearLayout.HORIZONTAL
-  fila.addView(Button(this).apply{text="Elegir foto";setOnClickListener{startActivityForResult(android.content.Intent(android.content.Intent.ACTION_GET_CONTENT).apply{type="image/*"},101)}},LinearLayout.LayoutParams(0,ViewGroup.LayoutParams.WRAP_CONTENT,1f))
-  fila.addView(Button(this).apply{text="Tomar foto";setOnClickListener{try{startActivityForResult(android.content.Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE),102)}catch(e:Exception){fotoRespuesta="No se pudo abrir la cámara. Elige una foto de la galería.";pintar()}}},LinearLayout.LayoutParams(0,ViewGroup.LayoutParams.WRAP_CONTENT,1f))
+  fila.addView(btn("Elegir foto",false){startActivityForResult(android.content.Intent(android.content.Intent.ACTION_GET_CONTENT).apply{type="image/*"},101)},LinearLayout.LayoutParams(0,ViewGroup.LayoutParams.WRAP_CONTENT,1f).apply{setMargins(0,0,dp(8),0)})
+  fila.addView(btn("Tomar foto",false){try{startActivityForResult(android.content.Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE),102)}catch(e:Exception){fotoRespuesta="No se pudo abrir la cámara. Elige una foto de la galería.";pintar()}},LinearLayout.LayoutParams(0,ViewGroup.LayoutParams.WRAP_CONTENT,1f))
   lista.addView(fila)
-  val preg=EditText(this).apply{hint="¿Qué quieres arreglar? (opcional)";setText(fotoPregunta)}
+  val preg=campo("¿Qué quieres arreglar? (opcional)").apply{setText(fotoPregunta)}
   preg.addTextChangedListener(object:TextWatcher{override fun afterTextChanged(e:Editable?){fotoPregunta=e.toString()} override fun beforeTextChanged(s:CharSequence?,a:Int,b:Int,c:Int){} override fun onTextChanged(s:CharSequence?,a:Int,b:Int,c:Int){}})
   lista.addView(preg)
-  lista.addView(Button(this).apply{text="Analizar foto";setOnClickListener{analizarFoto()}})
-  lista.addView(TextView(this).apply{text=fotoRespuesta;textSize=16f;setPadding(8,20,8,20)})
+  lista.addView(btn("Analizar foto",true){analizarFoto()},LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.WRAP_CONTENT).apply{setMargins(0,dp(10),0,0)})
+  lista.addView(tv(fotoRespuesta,15f,Color.rgb(200,220,205)).apply{setPadding(dp(4),dp(14),dp(4),dp(14))})
  }
  override fun onActivityResult(req:Int,res:Int,data:android.content.Intent?){super.onActivityResult(req,res,data)
   if(res!=RESULT_OK)return
@@ -159,6 +183,6 @@ class MainActivity:Activity(){
   val base=url.removeSuffix("/api/noticias").removeSuffix("/api/modelos").removeSuffix("/api/reparar").removeSuffix("/api/historia").trimEnd('/')
   thread{try{val out=bajar("$base/api/noticias","Noticias")+bajar("$base/api/modelos","Modelos")+bajar("$base/api/reparar","Reparar")+bajar("$base/api/historia","Historia")+bajar("$base/api/usar","Cómo se usa")+bajar("$base/api/paginas","Páginas")
     val hora=java.text.SimpleDateFormat("HH:mm:ss",java.util.Locale.getDefault()).format(java.util.Date())
-    runOnUiThread{remotas=out;estado.text="🔴 En vivo · Actualizado $hora · se actualiza solo cada 60 s";pintar()}
-   }catch(e:Exception){runOnUiThread{estado.text="Sin servidor: contenido guardado en la app (reintenta solo cada 60 s).";pintar()}}}}
+    runOnUiThread{remotas=out;estado.text="● En vivo · $hora";pintar()}
+   }catch(e:Exception){runOnUiThread{estado.text="○ Sin conexión · contenido guardado";pintar()}}}}
 }
