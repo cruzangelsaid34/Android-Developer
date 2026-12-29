@@ -1,0 +1,98 @@
+[
+ {
+  "seccion": "Páginas",
+  "titulo": "Android Developers (oficial)",
+  "texto": "Documentación oficial de Android para desarrolladores.",
+  "etiqueta": "Oficial",
+  "foto": "",
+  "enlace": "https://developer.android.com"
+ },
+ {
+  "seccion": "Páginas",
+  "titulo": "Android Studio",
+  "texto": "El programa oficial para crear apps Android, descarga y guías.",
+  "etiqueta": "Oficial",
+  "foto": "",
+  "enlace": "https://developer.android.com/studio"
+ },
+ {
+  "seccion": "Páginas",
+  "titulo": "Google Play Console",
+  "texto": "Publica y administra tus apps en Play Store.",
+  "etiqueta": "Oficial",
+  "foto": "",
+  "enlace": "https://play.google.com/console"
+ },
+ {
+  "seccion": "Páginas",
+  "titulo": "Android Developers Blog",
+  "texto": "Noticias oficiales de Android para desarrolladores.",
+  "etiqueta": "Oficial",
+  "foto": "",
+  "enlace": "https://android-developers.googleblog.com"
+ },
+ {
+  "seccion": "Páginas",
+  "titulo": "GitHub de Android",
+  "texto": "Código abierto oficial de Android y ejemplos como Now in Android.",
+  "etiqueta": "Oficial",
+  "foto": "",
+  "enlace": "https://github.com/android"
+ },
+ {
+  "seccion": "Páginas",
+  "titulo": "Kotlin",
+  "texto": "Lenguaje recomendado para apps Android: guías y ejemplos.",
+  "etiqueta": "Oficial",
+  "foto": "",
+  "enlace": "https://kotlinlang.org"
+ },
+ {
+  "seccion": "Páginas",
+  "titulo": "Material Design",
+  "texto": "Guía de diseño oficial de Google para apps bonitas y claras.",
+  "etiqueta": "Oficial",
+  "foto": "",
+  "enlace": "https://m3.material.io"
+ },
+ {
+  "seccion": "Páginas",
+  "titulo": "Ayuda de Android",
+  "texto": "Ayuda oficial para usar tu celular Android.",
+  "etiqueta": "Oficial",
+  "foto": "",
+  "enlace": "https://support.google.com/android"
+ },
+ {
+  "seccion": "Páginas",
+  "titulo": "Google Play",
+  "texto": "Tienda oficial de apps y juegos.",
+  "etiqueta": "Oficial",
+  "foto": "",
+  "enlace": "https://play.google.com/store"
+ },
+ {
+  "seccion": "Páginas",
+  "titulo": "Firebase",
+  "texto": "Servicios para apps: base de datos, login, notificaciones.",
+  "etiqueta": "Oficial",
+  "foto": "",
+  "enlace": "https://firebase.google.com"
+ },
+ {
+  "seccion": "Páginas",
+  "titulo": "Android Open Source (AOSP)",
+  "texto": "El código fuente de Android.",
+  "etiqueta": "Oficial",
+  "foto": "",
+  "enlace": "https://source.android.com"
+ },
+ {
+  "seccion": "Páginas",
+  "titulo": "Jetpack Compose",
+  "texto": "Forma moderna de hacer pantallas en Android.",
+  "etiqueta": "Oficial",
+  "foto": "",
+  "enlace": "https://developer.android.com/jetpack/compose"
+ }
+]
