@@ -1,0 +1,24 @@
+{
+  "noticias": [
+    {
+      "seccion": "Noticias",
+      "titulo": "Noticia desde el servidor",
+      "texto": "Edita server/noticias.json para publicar noticias nuevas sin actualizar la app.",
+      "etiqueta": "Servidor"
+    },
+    {
+      "seccion": "Noticias",
+      "titulo": "Todo sobre Android",
+      "texto": "Aquí puedes poner novedades de Android, apps, seguridad y dispositivos.",
+      "etiqueta": "Android"
+    }
+  ],
+  "trucos": [
+    {
+      "seccion": "Trucos",
+      "titulo": "Truco desde el servidor",
+      "texto": "También puedes publicar trucos desde el servidor.",
+      "etiqueta": "Trucos"
+    }
+  ]
+}
