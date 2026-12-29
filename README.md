@@ -61,3 +61,4 @@ La app ya trae esa URL por defecto y se actualiza sola cada 60 segundos desde cu
 ## Diagnóstico por foto y notificaciones
 - Sección **Foto**: toma o elige una foto de un ajuste o una falla, toca **Analizar foto** y la IA del servidor (Workers AI, `POST /api/foto`) responde paso a paso cómo repararlo.
 - **Notificaciones**: al abrir pide permiso; revisa el servidor cada 15 minutos en segundo plano y avisa con sonido si hay contenido nuevo.
+- Sección **Chat**: chat con IA sobre todo lo que trae Android, el sistema (ajustes, funciones, versiones, cómo se usa y fallas de software), no sobre marcas de teléfono. Usa Workers AI en el servidor (`POST /api/chat`), sin llaves en la app.

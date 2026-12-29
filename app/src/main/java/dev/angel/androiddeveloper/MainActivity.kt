@@ -26,6 +26,7 @@ class MainActivity:Activity(){
   Item("Todo Android","Para desarrolladores","Kotlin es el lenguaje recomendado para crear apps Android modernas.","Kotlin")
  )
  private var remotas=listOf<Item>()
+ private val chatMensajes=mutableListOf<Pair<Boolean,String>>(false to "¡Hola! Soy el asistente de Android Developer. Pregúntame todo lo que trae Android: ajustes, funciones, versiones, cómo se usa y fallas de software. No es de marcas, es del sistema Android."); private var chatTexto=""; private var chatEsperando=false
  private var fotoBmp:android.graphics.Bitmap?=null; private var fotoPregunta=""; private var fotoRespuesta="Toma o elige una foto de un ajuste de Android o de una falla y toca Analizar. Te digo paso a paso cómo repararlo."
  override fun onCreate(b:Bundle?){super.onCreate(b)
   val splash=LinearLayout(this); splash.orientation=LinearLayout.VERTICAL; splash.gravity=android.view.Gravity.CENTER; splash.setBackgroundColor(Color.BLACK); splash.setPadding(48,48,48,48)
@@ -48,7 +49,7 @@ class MainActivity:Activity(){
   col.addView(TextView(this).apply{text="Android Developer";textSize=30f;setTextColor(Color.WHITE);setBackgroundColor(Color.rgb(13,71,52));setPadding(28,24,28,8)})
   col.addView(TextView(this).apply{text="Servicio y guías Android";textSize=14f;setTextColor(Color.WHITE);setBackgroundColor(Color.rgb(13,71,52));setPadding(28,0,28,24)})
   col.addView(TextView(this).apply{text="Noticias, trucos, modelos y reparaciones de Android";textSize=16f})
-  listOf(listOf("Noticias","Trucos","Modelos","Reparar"),listOf("Cómo se usa","Historia","Páginas","Todo Android","Foto")).forEach{fila->
+  listOf(listOf("Noticias","Trucos","Modelos","Reparar"),listOf("Cómo se usa","Historia","Páginas","Todo Android","Foto","Chat")).forEach{fila->
    val tabs=LinearLayout(this); tabs.orientation=LinearLayout.HORIZONTAL
    fila.forEach{s->tabs.addView(Button(this).apply{text=s;textSize=12f;setOnClickListener{seccion=s;pintar()}},LinearLayout.LayoutParams(0,ViewGroup.LayoutParams.WRAP_CONTENT,1f))}
    col.addView(tabs)}
@@ -65,7 +66,7 @@ class MainActivity:Activity(){
   val auto=android.os.Handler(android.os.Looper.getMainLooper())
   auto.postDelayed(object:Runnable{override fun run(){cargar();auto.postDelayed(this,60000)}},60000)
  }
- private fun pintar(){lista.removeAllViews(); if(seccion=="Foto"){pintarFoto();return} val localesTodo=locales+modelosLocales+repararLocales+historiaLocales+usoLocales+paginasLocales; val seccionesRemotas=remotas.map{it.seccion}.toSet(); val datos=(remotas+localesTodo.filter{it.seccion !in seccionesRemotas}).filter{it.seccion==seccion&&(filtro.isEmpty()||(it.titulo+" "+it.texto+" "+it.etiqueta).lowercase().contains(filtro))}
+ private fun pintar(){lista.removeAllViews(); if(seccion=="Foto"){pintarFoto();return} if(seccion=="Chat"){pintarChat();return} val localesTodo=locales+modelosLocales+repararLocales+historiaLocales+usoLocales+paginasLocales; val seccionesRemotas=remotas.map{it.seccion}.toSet(); val datos=(remotas+localesTodo.filter{it.seccion !in seccionesRemotas}).filter{it.seccion==seccion&&(filtro.isEmpty()||(it.titulo+" "+it.texto+" "+it.etiqueta).lowercase().contains(filtro))}
   if(datos.isEmpty())lista.addView(TextView(this).apply{text="Sin resultados."})
   datos.forEach{val card=LinearLayout(this);card.orientation=LinearLayout.VERTICAL;card.setPadding(28,22,28,22);card.setBackgroundColor(Color.WHITE);card.elevation=6f
    card.addView(TextView(this).apply{text=it.titulo;textSize=20f;setTextColor(Color.BLACK)})
@@ -76,6 +77,39 @@ class MainActivity:Activity(){
    if(it.enlace.isNotEmpty())card.addView(Button(this).apply{text="Abrir página";setOnClickListener{startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW,android.net.Uri.parse(it.enlace)))}})
    val lp=LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.WRAP_CONTENT);lp.setMargins(0,0,0,22);lista.addView(card,lp)}}
 
+
+ private fun pintarChat(){
+  lista.addView(TextView(this).apply{text="💬 Chat de Android";textSize=22f;setTextColor(Color.BLACK)})
+  lista.addView(TextView(this).apply{text="Todo lo que trae Android, el sistema. Pregunta lo que quieras: ajustes, funciones, versiones y cómo se usa.";textSize=15f})
+  chatMensajes.forEach{(esUsuario,msg)->
+   val burbuja=TextView(this).apply{text=(if(esUsuario)"Tú: " else "Android Developer: ")+msg;textSize=16f;setTextColor(Color.BLACK);setPadding(24,18,24,18);setBackgroundColor(if(esUsuario)Color.rgb(200,230,201) else Color.WHITE)}
+   val lp=LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.WRAP_CONTENT);lp.setMargins(if(esUsuario)90 else 0,10,if(esUsuario)0 else 90,10)
+   lista.addView(burbuja,lp)}
+  if(chatEsperando)lista.addView(TextView(this).apply{text="Pensando... 🤔";textSize=15f;setPadding(8,10,8,10)})
+  val entrada=EditText(this).apply{hint="Escribe tu pregunta de Android...";setText(chatTexto);setSelection(chatTexto.length)}
+  entrada.addTextChangedListener(object:TextWatcher{override fun afterTextChanged(e:Editable?){chatTexto=e.toString()} override fun beforeTextChanged(s:CharSequence?,a:Int,b:Int,c:Int){} override fun onTextChanged(s:CharSequence?,a:Int,b:Int,c:Int){}})
+  lista.addView(entrada)
+  lista.addView(Button(this).apply{text="Enviar";isEnabled=!chatEsperando;setOnClickListener{enviarChat()}})
+ }
+ private fun enviarChat(){
+  val pregunta=chatTexto.trim()
+  if(pregunta.isEmpty()){chatMensajes.add(false to "Escribe una pregunta sobre Android primero.");pintar();return}
+  if(chatEsperando)return
+  chatMensajes.add(true to pregunta); chatTexto=""; chatEsperando=true; pintar()
+  val base=urlBox.text.toString().trim().removeSuffix("/api/noticias").trimEnd('/')
+  val historial=JSONArray(); chatMensajes.takeLast(8).forEach{(esUsuario,msg)->historial.put(JSONObject().put("rol",if(esUsuario)"usuario" else "ia").put("texto",msg))}
+  thread{var respuesta="";try{
+   val cuerpo=JSONObject().put("mensajes",historial).toString()
+   val con=URL("$base/api/chat").openConnection() as java.net.HttpURLConnection
+   con.requestMethod="POST"; con.connectTimeout=15000; con.readTimeout=90000; con.doOutput=true
+   con.setRequestProperty("Content-Type","application/json"); con.setRequestProperty("User-Agent","AndroidDeveloper/1.0")
+   con.outputStream.use{it.write(cuerpo.toByteArray())}
+   val flujo=if(con.responseCode in 200..299)con.inputStream else con.errorStream
+   val o=JSONObject(flujo.bufferedReader().readText())
+   respuesta=o.optString("respuesta",o.optString("error","La IA no respondió. Inténtalo otra vez."))
+  }catch(e:Exception){respuesta="No se pudo enviar: revisa tu internet e inténtalo otra vez."}
+  runOnUiThread{chatEsperando=false;chatMensajes.add(false to respuesta);if(seccion=="Chat")pintar()}}
+ }
  private fun pintarFoto(){
   lista.addView(TextView(this).apply{text="📷 Diagnóstico por foto";textSize=22f;setTextColor(Color.BLACK)})
   lista.addView(TextView(this).apply{text="Toma o elige una foto de un ajuste de Android o de una falla. La IA la revisa y te dice paso a paso cómo repararlo.";textSize=15f})
