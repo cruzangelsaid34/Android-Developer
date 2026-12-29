@@ -57,3 +57,7 @@ El servidor ya está publicado en Cloudflare Workers:
 Rutas: `/api/noticias`, `/api/trucos`, `/api/modelos`, `/api/reparar`, `/api/historia`, `/api/usar`, `/api/paginas`, `/api/todo`.
 
 La app ya trae esa URL por defecto y se actualiza sola cada 60 segundos desde cualquier lugar. El Worker lee los JSON de este repo (`server/*.json`) en cada petición: editas un JSON aquí en GitHub y la app lo ve en su siguiente actualización, sin reinstalar. El código del Worker está en `server/worker.js`.
+
+## Diagnóstico por foto y notificaciones
+- Sección **Foto**: toma o elige una foto de un ajuste o una falla, toca **Analizar foto** y la IA del servidor (Workers AI, `POST /api/foto`) responde paso a paso cómo repararlo.
+- **Notificaciones**: al abrir pide permiso; revisa el servidor cada 15 minutos en segundo plano y avisa con sonido si hay contenido nuevo.

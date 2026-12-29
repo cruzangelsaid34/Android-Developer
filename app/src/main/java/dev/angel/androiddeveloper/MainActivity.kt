@@ -26,6 +26,7 @@ class MainActivity:Activity(){
   Item("Todo Android","Para desarrolladores","Kotlin es el lenguaje recomendado para crear apps Android modernas.","Kotlin")
  )
  private var remotas=listOf<Item>()
+ private var fotoBmp:android.graphics.Bitmap?=null; private var fotoPregunta=""; private var fotoRespuesta="Toma o elige una foto de un ajuste de Android o de una falla y toca Analizar. Te digo paso a paso cómo repararlo."
  override fun onCreate(b:Bundle?){super.onCreate(b)
   val splash=LinearLayout(this); splash.orientation=LinearLayout.VERTICAL; splash.gravity=android.view.Gravity.CENTER; splash.setBackgroundColor(Color.BLACK); splash.setPadding(48,48,48,48)
   val bytes=android.util.Base64.decode(LogoData.base64,android.util.Base64.DEFAULT)
@@ -41,11 +42,13 @@ class MainActivity:Activity(){
   android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({mostrarApp()},1800)
  }
  private fun mostrarApp(){
+  if(android.os.Build.VERSION.SDK_INT>=33&&checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)!=android.content.pm.PackageManager.PERMISSION_GRANTED)requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS),9)
+  RevisionService.programar(this)
   val root=ScrollView(this); root.setBackgroundColor(Color.rgb(238,242,240)); val col=LinearLayout(this); col.orientation=LinearLayout.VERTICAL; col.setPadding(36,36,36,36); root.addView(col)
   col.addView(TextView(this).apply{text="Android Developer";textSize=30f;setTextColor(Color.WHITE);setBackgroundColor(Color.rgb(13,71,52));setPadding(28,24,28,8)})
   col.addView(TextView(this).apply{text="Servicio y guías Android";textSize=14f;setTextColor(Color.WHITE);setBackgroundColor(Color.rgb(13,71,52));setPadding(28,0,28,24)})
   col.addView(TextView(this).apply{text="Noticias, trucos, modelos y reparaciones de Android";textSize=16f})
-  listOf(listOf("Noticias","Trucos","Modelos","Reparar"),listOf("Cómo se usa","Historia","Páginas","Todo Android")).forEach{fila->
+  listOf(listOf("Noticias","Trucos","Modelos","Reparar"),listOf("Cómo se usa","Historia","Páginas","Todo Android","Foto")).forEach{fila->
    val tabs=LinearLayout(this); tabs.orientation=LinearLayout.HORIZONTAL
    fila.forEach{s->tabs.addView(Button(this).apply{text=s;textSize=12f;setOnClickListener{seccion=s;pintar()}},LinearLayout.LayoutParams(0,ViewGroup.LayoutParams.WRAP_CONTENT,1f))}
    col.addView(tabs)}
@@ -62,7 +65,7 @@ class MainActivity:Activity(){
   val auto=android.os.Handler(android.os.Looper.getMainLooper())
   auto.postDelayed(object:Runnable{override fun run(){cargar();auto.postDelayed(this,60000)}},60000)
  }
- private fun pintar(){lista.removeAllViews(); val localesTodo=locales+modelosLocales+repararLocales+historiaLocales+usoLocales+paginasLocales; val seccionesRemotas=remotas.map{it.seccion}.toSet(); val datos=(remotas+localesTodo.filter{it.seccion !in seccionesRemotas}).filter{it.seccion==seccion&&(filtro.isEmpty()||(it.titulo+" "+it.texto+" "+it.etiqueta).lowercase().contains(filtro))}
+ private fun pintar(){lista.removeAllViews(); if(seccion=="Foto"){pintarFoto();return} val localesTodo=locales+modelosLocales+repararLocales+historiaLocales+usoLocales+paginasLocales; val seccionesRemotas=remotas.map{it.seccion}.toSet(); val datos=(remotas+localesTodo.filter{it.seccion !in seccionesRemotas}).filter{it.seccion==seccion&&(filtro.isEmpty()||(it.titulo+" "+it.texto+" "+it.etiqueta).lowercase().contains(filtro))}
   if(datos.isEmpty())lista.addView(TextView(this).apply{text="Sin resultados."})
   datos.forEach{val card=LinearLayout(this);card.orientation=LinearLayout.VERTICAL;card.setPadding(28,22,28,22);card.setBackgroundColor(Color.WHITE);card.elevation=6f
    card.addView(TextView(this).apply{text=it.titulo;textSize=20f;setTextColor(Color.BLACK)})
@@ -72,6 +75,50 @@ class MainActivity:Activity(){
    card.addView(TextView(this).apply{text=it.texto;textSize=16f})
    if(it.enlace.isNotEmpty())card.addView(Button(this).apply{text="Abrir página";setOnClickListener{startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW,android.net.Uri.parse(it.enlace)))}})
    val lp=LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.WRAP_CONTENT);lp.setMargins(0,0,0,22);lista.addView(card,lp)}}
+
+ private fun pintarFoto(){
+  lista.addView(TextView(this).apply{text="📷 Diagnóstico por foto";textSize=22f;setTextColor(Color.BLACK)})
+  lista.addView(TextView(this).apply{text="Toma o elige una foto de un ajuste de Android o de una falla. La IA la revisa y te dice paso a paso cómo repararlo.";textSize=15f})
+  val img=ImageView(this); img.layoutParams=LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,700); img.scaleType=ImageView.ScaleType.CENTER_CROP
+  fotoBmp?.let{img.setImageBitmap(it)}; lista.addView(img)
+  val fila=LinearLayout(this); fila.orientation=LinearLayout.HORIZONTAL
+  fila.addView(Button(this).apply{text="Elegir foto";setOnClickListener{startActivityForResult(android.content.Intent(android.content.Intent.ACTION_GET_CONTENT).apply{type="image/*"},101)}},LinearLayout.LayoutParams(0,ViewGroup.LayoutParams.WRAP_CONTENT,1f))
+  fila.addView(Button(this).apply{text="Tomar foto";setOnClickListener{try{startActivityForResult(android.content.Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE),102)}catch(e:Exception){fotoRespuesta="No se pudo abrir la cámara. Elige una foto de la galería.";pintar()}}},LinearLayout.LayoutParams(0,ViewGroup.LayoutParams.WRAP_CONTENT,1f))
+  lista.addView(fila)
+  val preg=EditText(this).apply{hint="¿Qué quieres arreglar? (opcional)";setText(fotoPregunta)}
+  preg.addTextChangedListener(object:TextWatcher{override fun afterTextChanged(e:Editable?){fotoPregunta=e.toString()} override fun beforeTextChanged(s:CharSequence?,a:Int,b:Int,c:Int){} override fun onTextChanged(s:CharSequence?,a:Int,b:Int,c:Int){}})
+  lista.addView(preg)
+  lista.addView(Button(this).apply{text="Analizar foto";setOnClickListener{analizarFoto()}})
+  lista.addView(TextView(this).apply{text=fotoRespuesta;textSize=16f;setPadding(8,20,8,20)})
+ }
+ override fun onActivityResult(req:Int,res:Int,data:android.content.Intent?){super.onActivityResult(req,res,data)
+  if(res!=RESULT_OK)return
+  try{
+   if(req==101){val uri=data?.data?:return; fotoBmp=android.graphics.BitmapFactory.decodeStream(contentResolver.openInputStream(uri))}
+   if(req==102){fotoBmp=data?.extras?.get("data") as? android.graphics.Bitmap}
+   if(fotoBmp!=null){fotoRespuesta="Foto lista. Toca Analizar foto.";seccion="Foto";pintar()}
+  }catch(e:Exception){fotoRespuesta="No se pudo cargar esa foto. Prueba con otra.";pintar()}
+ }
+ private fun analizarFoto(){
+  val bmp=fotoBmp; if(bmp==null){fotoRespuesta="Primero toma o elige una foto.";pintar();return}
+  fotoRespuesta="Analizando tu foto... espera tantito 🔍"; pintar()
+  val base=urlBox.text.toString().trim().removeSuffix("/api/noticias").trimEnd('/')
+  thread{try{
+   val escala=minOf(1f,1024f/maxOf(bmp.width,bmp.height))
+   val chica=if(escala<1f)android.graphics.Bitmap.createScaledBitmap(bmp,(bmp.width*escala).toInt(),(bmp.height*escala).toInt(),true) else bmp
+   val out=java.io.ByteArrayOutputStream(); chica.compress(android.graphics.Bitmap.CompressFormat.JPEG,80,out)
+   val b64=android.util.Base64.encodeToString(out.toByteArray(),android.util.Base64.NO_WRAP)
+   val cuerpo=JSONObject().put("foto",b64).put("pregunta",fotoPregunta).toString()
+   val con=URL("$base/api/foto").openConnection() as java.net.HttpURLConnection
+   con.requestMethod="POST"; con.connectTimeout=15000; con.readTimeout=90000; con.doOutput=true
+   con.setRequestProperty("Content-Type","application/json"); con.setRequestProperty("User-Agent","AndroidDeveloper/1.0")
+   con.outputStream.use{it.write(cuerpo.toByteArray())}
+   val flujo=if(con.responseCode in 200..299)con.inputStream else con.errorStream
+   val txt=flujo.bufferedReader().readText(); val o=JSONObject(txt)
+   fotoRespuesta=o.optString("respuesta",o.optString("error","La IA no respondió. Inténtalo otra vez."))
+  }catch(e:Exception){fotoRespuesta="No se pudo analizar: revisa tu internet e inténtalo otra vez."}
+  runOnUiThread{if(seccion=="Foto")pintar()}}
+ }
  private fun bajar(url:String,seccionDef:String):List<Item>{val txt=URL(url).openConnection().apply{connectTimeout=4000;readTimeout=4000}.getInputStream().bufferedReader().readText()
   val arr=try{JSONArray(txt)}catch(e:Exception){JSONObject(txt).getJSONArray("noticias")}
   val out=mutableListOf<Item>();for(i in 0 until arr.length()){val o=arr.getJSONObject(i);out.add(Item(o.optString("seccion",seccionDef),o.optString("titulo","Sin título"),o.optString("texto",""),o.optString("etiqueta","Servidor"),o.optString("foto",""),o.optString("enlace","")))};return out}
